@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
   // components never hydrate (login E2E hangs on data-hydrated).
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   images: {
+    // Next 16 refuses to optimize remote images whose host resolves to a
+    // private IP. On the VPS, compose maps api.etkan.org / prod-api.etkan.org
+    // to host-gateway (private), and local dev uses 127.0.0.1:54321, so every
+    // Supabase Storage image (projects, gallery, blogs) 400'd in /_next/image
+    // and cards fell back to the placeholder. Safe here because remotePatterns
+    // below only allow our own Storage hosts/paths.
+    dangerouslyAllowLocalIP: true,
+    // Default is [75] only; PublicCoverImage requests q=70 for priority images.
+    qualities: [70, 75],
     remotePatterns: [
       {
         protocol: "https",
