@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, beforeEach } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import * as instructorScheduleSlotRepository from "@/repositories/instructor-schedule-slot.repository";
 import * as profileRepository from "@/repositories/profile.repository";
 import * as workshopInstructorRepository from "@/repositories/workshop-instructor.repository";
@@ -18,6 +18,17 @@ vi.mock("@/repositories/instructor-schedule-slot.repository");
 vi.mock("@/repositories/workshop-instructor.repository");
 vi.mock("@/repositories/workshop.repository");
 vi.mock("@/repositories/profile.repository");
+
+// Fixtures use a workshop running 2026-09-01..2026-12-01; the service checks
+// eligibility against today's date, so pin the clock inside that window.
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-10-15T12:00:00.000Z"));
+});
+
+afterAll(() => {
+  vi.useRealTimers();
+});
 vi.mock("@/services/ops/audit-log.service", () => ({
   recordManagerAuditLog: vi.fn().mockResolvedValue(null),
 }));
