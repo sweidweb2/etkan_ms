@@ -362,6 +362,9 @@ export async function register(
     });
     await syncAuthUserRole(adminClient, authUserId, ROLES.STUDENT);
   } catch (err) {
+    logOpsError("auth/auth.service.register", err, undefined, {
+      source: "server",
+    });
     const message = err instanceof Error ? err.message : "Registration failed.";
     const { error: deleteError } = await authRepository.deleteAuthUser(
       adminClient,

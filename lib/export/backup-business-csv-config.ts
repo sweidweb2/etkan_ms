@@ -825,6 +825,19 @@ export const BACKUP_BUSINESS_CSV_CONFIG: Record<
       raw("created_at", "Created at"),
     ],
   },
+  error_logs: {
+    columns: [
+      raw("level", "Level"),
+      raw("source", "Source"),
+      raw("scope", "Scope"),
+      raw("message", "Message"),
+      raw("error_code", "Error code"),
+      raw("route", "Route"),
+      raw("status_code", "HTTP status"),
+      fk("user_id", "User", "profiles", "full_name"),
+      raw("created_at", "Created at"),
+    ],
+  },
   backup_history: {
     columns: [
       raw("file_name", "File name"),

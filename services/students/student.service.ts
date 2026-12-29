@@ -1014,7 +1014,10 @@ export async function createStudent(
         password,
         fullName: normalizedFullName,
       });
-    } catch {
+    } catch (error) {
+      logOpsError("students/student.service.createStudent", error, undefined, {
+        source: "server",
+      });
       // Email failures must not roll back a successfully created account.
     }
 
@@ -1040,6 +1043,9 @@ export async function createStudent(
       message: "Student account created.",
     };
   } catch (err) {
+    logOpsError("students/student.service.createStudent", err, undefined, {
+      source: "server",
+    });
     const message = err instanceof Error ? err.message : "Registration failed.";
     const { error: deleteError } = await authRepository.deleteAuthUser(
       adminClient,

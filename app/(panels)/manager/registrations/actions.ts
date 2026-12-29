@@ -18,6 +18,7 @@ import type {
   ManagerRegistrationsListQuery,
   UpdateRegistrationStatusActionState,
 } from "@/types/public-registration";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function loadRegistrationsPageAction(
   query: ManagerRegistrationsListQuery
@@ -34,7 +35,10 @@ export async function loadRegistrationsPageAction(
       actor.userId,
       query
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/registrations/actions.loadRegistrationsPageAction", error, undefined, {
+      source: "server_action",
+    });
     return null;
   }
 }

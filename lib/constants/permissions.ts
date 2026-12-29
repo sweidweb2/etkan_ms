@@ -40,6 +40,7 @@ export const PERMISSION_FEATURES = [
   "payment_schedules",
   "backup",
   "logs",
+  "error_logs",
   "registrations",
   "guests",
   "teams",
@@ -76,6 +77,7 @@ export const PERMISSION_FEATURE_LABELS: Record<PermissionFeature, string> = {
   payment_schedules: "Payment schedules",
   backup: "Backup",
   logs: "Logs",
+  error_logs: "Error Logs",
   registrations: "Registrations",
   guests: "Guests",
   teams: "Teams",
@@ -273,6 +275,9 @@ export const PERMISSIONS = {
 
   LOGS_VIEW: "logs.view",
   LOGS_DELETE: "logs.delete",
+
+  ERROR_LOGS_VIEW: "error_logs.view",
+  ERROR_LOGS_DELETE: "error_logs.delete",
 
   REGISTRATIONS_VIEW: "registrations.view",
   REGISTRATIONS_UPDATE_STATUS: "registrations.update_status",
@@ -1319,6 +1324,19 @@ export const PERMISSION_DEFINITIONS: readonly PermissionDefinition[] = [
     key: PERMISSIONS.LOGS_DELETE,
     feature: "logs",
     label: "Delete audit logs",
+    access: PERMISSION_ACCESS.WRITE,
+  },
+
+  {
+    key: PERMISSIONS.ERROR_LOGS_VIEW,
+    feature: "error_logs",
+    label: "View error logs",
+    access: PERMISSION_ACCESS.READ,
+  },
+  {
+    key: PERMISSIONS.ERROR_LOGS_DELETE,
+    feature: "error_logs",
+    label: "Delete error logs",
     access: PERMISSION_ACCESS.WRITE,
   },
 

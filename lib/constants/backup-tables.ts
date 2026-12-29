@@ -71,6 +71,7 @@ export const BACKUP_TABLES = [
   "transactions",
   "notifications",
   "audit_logs",
+  "error_logs",
   "backup_history",
 ] as const satisfies readonly PublicTableName[];
 
@@ -164,5 +165,6 @@ export const BACKUP_TABLE_LABELS: Record<BackupTableName, string> = {
   transactions: "Transactions",
   notifications: "Notifications",
   audit_logs: "Audit logs",
+  error_logs: "Error logs",
   backup_history: "Backup history",
 };

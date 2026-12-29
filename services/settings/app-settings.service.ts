@@ -17,6 +17,7 @@ import {
   type AuditActor,
 } from "@/services/ops/audit-log.service";
 import type { FieldErrors } from "@/types/auth";
+import { logOpsError } from "@/lib/ops/logger";
 
 export type UpdateSelfCredentialsResult =
   | { success: true; message: string }
@@ -93,6 +94,9 @@ export async function setMaintenanceModeForManager(
         : "Maintenance mode disabled.",
     };
   } catch (err) {
+    logOpsError("settings/app-settings.service.setMaintenanceModeForManager", err, undefined, {
+      source: "server",
+    });
     const message = err instanceof Error ? err.message : "Update failed.";
     return { success: false, error: message };
   }

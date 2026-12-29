@@ -59,6 +59,7 @@ import {
   type MutationFailure,
   type Supabase,
 } from "@/services/classes/class-shared";
+import { logOpsError } from "@/lib/ops/logger";
 
 async function uploadCoverBytes(
   adminClient: Supabase,
@@ -948,6 +949,9 @@ export async function createClassSessionForManager(
       input.class_id
     );
   } catch (err) {
+    logOpsError("classes/class-lifecycle.service.createClassSessionForManager", err, undefined, {
+      source: "server",
+    });
     return {
       success: false,
       error:

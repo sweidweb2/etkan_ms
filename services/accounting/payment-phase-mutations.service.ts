@@ -35,6 +35,7 @@ import {
   type AuditActor,
 } from "@/services/ops/audit-log.service";
 import { getUnauthorizedError } from "@/services/auth/authorization.service";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function createPaymentPhaseForManager(
   adminClient: Supabase,
@@ -514,7 +515,10 @@ export async function updatePaymentPhaseForManager(
     );
     sppRecalculated = recalc.sppRecalculated;
     nextPhaseStatus = recalc.nextPhaseStatus;
-  } catch {
+  } catch (caughtError) {
+    logOpsError("accounting/payment-phase-mutations.service.updatePaymentPhaseForManager", caughtError, undefined, {
+      source: "server",
+    });
     return {
       success: false,
       error:

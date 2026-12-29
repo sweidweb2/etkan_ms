@@ -16,6 +16,7 @@ import type {
   BackupStorageFile,
   BackupStorageFileList,
 } from "@/types/backup-storage";
+import { logOpsError } from "@/lib/ops/logger";
 
 type BackupStorageClient = Parameters<
   typeof backupStorageRepository.listStorageObjects
@@ -121,6 +122,9 @@ export async function listStorageFilesForBackup(
           bucketFiles,
         };
       } catch (error) {
+        logOpsError("backup/backup-storage.service.listStorageFilesForBackup", error, undefined, {
+          source: "server",
+        });
         return {
           bucket,
           label: BACKUP_STORAGE_BUCKET_LABELS[bucket],
@@ -206,6 +210,9 @@ async function downloadStorageFilesIntoZip(
         if (signal?.aborted) {
           throw error;
         }
+        logOpsError("backup/backup-storage.service.downloadStorageFilesIntoZip", error, undefined, {
+          source: "server",
+        });
         failedCount += 1;
       }
     }

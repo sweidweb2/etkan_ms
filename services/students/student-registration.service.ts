@@ -47,7 +47,7 @@ import {
   recordManagerAuditLog,
   type AuditActor,
 } from "@/services/ops/audit-log.service";
-import { logOpsInfo } from "@/lib/ops/logger";
+import { logOpsInfo, logOpsError } from "@/lib/ops/logger";
 import type { FieldErrors } from "@/types/auth";
 import type {
   ManagerRegistrationApplicationRow,
@@ -450,6 +450,9 @@ export async function submitPublicRegistrationApplication(
       );
     }
   } catch (error) {
+    logOpsError("students/student-registration.service.submitPublicRegistrationApplication", error, undefined, {
+      source: "server",
+    });
     if (movedFinalPaths.length > 0) {
       await registrationStorage.removeRegistrationStorageObjects(
         adminClient,

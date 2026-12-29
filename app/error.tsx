@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
 import { ErrorPage } from "@/components/errors/error-page";
-import { logOpsError } from "@/lib/ops/logger";
+import { useReportClientError } from "@/hooks/use-report-client-error";
 
 type RootErrorProps = {
   error: Error & { digest?: string };
@@ -10,9 +9,7 @@ type RootErrorProps = {
 };
 
 export default function RootError({ error, reset }: RootErrorProps) {
-  useEffect(() => {
-    logOpsError("app/error", error, { digest: error.digest });
-  }, [error]);
+  useReportClientError("app/error", error);
 
   return (
     <ErrorPage

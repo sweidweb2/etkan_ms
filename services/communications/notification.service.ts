@@ -27,6 +27,7 @@ import type {
 import type { ManagerNotificationRow } from "@/types/manager-notification";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/supabase";
+import { logOpsError } from "@/lib/ops/logger";
 
 type Supabase = SupabaseClient<Database>;
 
@@ -612,6 +613,9 @@ export async function notifyManagersOfRegistrationSubmitted(
       );
     }
   } catch (error) {
+    logOpsError("communications/notification.service.notifyManagersOfRegistrationSubmitted", error, undefined, {
+      source: "server",
+    });
     console.error(
       "[notifications] failed to notify managers of registration",
       {
@@ -666,6 +670,9 @@ export async function notifyManagersOfClassWeekSkipChange(
       });
     }
   } catch (error) {
+    logOpsError("communications/notification.service.notifyManagersOfClassWeekSkipChange", error, undefined, {
+      source: "server",
+    });
     console.error("[notifications] failed to notify managers of class week skip", {
       classId: input.classId,
       error,

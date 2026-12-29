@@ -22,6 +22,7 @@ import type {
   MarkNotificationReadActionState,
   UpdateNotificationActionState,
 } from "@/types/manager-notification";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function createNotificationAction(
   _prevState: CreateNotificationActionState,
@@ -114,7 +115,10 @@ export async function loadNotificationsPageAction(input: {
   const adminClient = createSupabaseAdminClient();
   try {
     return await listNotificationsPageForManager(adminClient, actor.userId, input);
-  } catch {
+  } catch (error) {
+    logOpsError("manager/notifications/actions.loadNotificationsPageAction", error, undefined, {
+      source: "server_action",
+    });
     return {
       notifications: [],
       total: 0,
@@ -137,7 +141,10 @@ export async function getUnreadNotificationCountAction(): Promise<number> {
       adminClient,
       actor.userId
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/notifications/actions.getUnreadNotificationCountAction", error, undefined, {
+      source: "server_action",
+    });
     return 0;
   }
 }

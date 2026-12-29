@@ -71,6 +71,10 @@ const MANAGER_ROUTE_PREFIX_RULES_UNSORTED: readonly PrefixRule[] = [
   { prefix: ROUTES.MANAGER_BACKUP, permission: PERMISSIONS.BACKUP_VIEW },
   { prefix: ROUTES.MANAGER_LOGS, permission: PERMISSIONS.LOGS_VIEW },
   {
+    prefix: ROUTES.MANAGER_ERROR_LOGS,
+    permission: PERMISSIONS.ERROR_LOGS_VIEW,
+  },
+  {
     prefix: ROUTES.MANAGER_REGISTRATIONS,
     permission: PERMISSIONS.REGISTRATIONS_VIEW,
   },

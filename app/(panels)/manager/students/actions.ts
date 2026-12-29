@@ -41,6 +41,7 @@ import type {
   StudentStatusSideEffectsPreview,
   UpdateStudentActionState,
 } from "@/types/manager-student";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function loadStudentsPageAction(
   query: ManagerStudentsListQuery
@@ -53,7 +54,10 @@ export async function loadStudentsPageAction(
   const adminClient = createSupabaseAdminClient();
   try {
     return await listStudentsPageForManager(adminClient, actor.userId, query);
-  } catch {
+  } catch (error) {
+    logOpsError("manager/students/actions.loadStudentsPageAction", error, undefined, {
+      source: "server_action",
+    });
     return null;
   }
 }
@@ -73,7 +77,10 @@ export async function loadAssignableClassesForStudentAction(
       actor.userId,
       studentUserId
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/students/actions.loadAssignableClassesForStudentAction", error, undefined, {
+      source: "server_action",
+    });
     return [];
   }
 }
@@ -213,6 +220,9 @@ export async function loadStudentStatusSideEffectsPreviewAction(
     );
     return { success: true, preview };
   } catch (error) {
+    logOpsError("manager/students/actions.loadStudentStatusSideEffectsPreviewAction", error, undefined, {
+      source: "server_action",
+    });
     return {
       success: false,
       error:

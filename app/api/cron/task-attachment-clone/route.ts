@@ -22,7 +22,9 @@ export async function POST(request: Request) {
     await processPendingTaskAttachmentCloneJobs(adminClient);
     return NextResponse.json({ ok: true });
   } catch (error) {
-    logOpsError("cron/task-attachment-clone", error);
+    logOpsError("cron/task-attachment-clone", error, undefined, {
+      source: "cron",
+    });
     return NextResponse.json(
       { message: "Task attachment clone processing failed." },
       { status: 500 }

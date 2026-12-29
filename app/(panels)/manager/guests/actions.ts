@@ -90,6 +90,7 @@ import type {
   RemoveTempRegistrationDocumentActionState,
   TempUploadRegistrationDocumentActionState,
 } from "@/types/public-registration";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function loadGuestsPageAction(
   query: ManagerGuestsListQuery
@@ -105,7 +106,10 @@ export async function loadGuestsPageAction(
       ...query,
       unassignedOnly: query.unassignedOnly ?? true,
     });
-  } catch {
+  } catch (error) {
+    logOpsError("manager/guests/actions.loadGuestsPageAction", error, undefined, {
+      source: "server_action",
+    });
     return null;
   }
 }
@@ -618,6 +622,9 @@ export async function listGuestRegistrationLinkUsersAction(): Promise<{
     );
     return { users };
   } catch (error) {
+    logOpsError("manager/guests/actions.listGuestRegistrationLinkUsersAction", error, undefined, {
+      source: "server_action",
+    });
     return {
       users: [],
       error:
@@ -645,6 +652,9 @@ export async function listGuestStatusEventsAction(
     );
     return { success: true, statusEvents };
   } catch (error) {
+    logOpsError("manager/guests/actions.listGuestStatusEventsAction", error, undefined, {
+      source: "server_action",
+    });
     return {
       success: false,
       error:

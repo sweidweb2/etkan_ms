@@ -51,6 +51,7 @@ import {
   assertAssignedTeacherForClassIds,
   assertAssignedTeacherForClassMutation,
 } from "@/services/classes/teacher-class-scope.service";
+import { logOpsError } from "@/lib/ops/logger";
 
 export type AddStudentsToClassResult =
   | {
@@ -384,6 +385,9 @@ async function enrollStudentsInClassCore(
         warning = coalesceWarning(warning, PAYMENT_SYNC_FAILURE_WARNING);
       }
     } catch (syncError) {
+      logOpsError("classes/class-enroll-batch.service.enrollStudentsInClassCore", syncError, undefined, {
+        source: "server",
+      });
       await Promise.all(
         insertedUserIds.map((studentId) =>
           recordPaymentSyncFailure(adminClient, actor, {

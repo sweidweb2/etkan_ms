@@ -21,6 +21,7 @@ import type {
   SendManagerEmailActionState,
 } from "@/types/manager-emailing";
 import type { ManagerUserRow } from "@/types/manager-user";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function sendManagerEmailAction(
   _prevState: SendManagerEmailActionState,
@@ -60,7 +61,10 @@ export async function loadEmailingRecipientsPageAction(
       actor.userId,
       query
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/emailing/actions.loadEmailingRecipientsPageAction", error, undefined, {
+      source: "server_action",
+    });
     return null;
   }
 }
@@ -88,7 +92,10 @@ export async function searchEmailingRecipientsAction(
       }
     );
     return data.users.filter((user) => Boolean(user.email?.trim()));
-  } catch {
+  } catch (error) {
+    logOpsError("manager/emailing/actions.searchEmailingRecipientsAction", error, undefined, {
+      source: "server_action",
+    });
     return [];
   }
 }
@@ -122,7 +129,10 @@ export async function loadEmailingRecipientsByRoleAction(
       truncated: result.truncated,
       limit: result.limit,
     };
-  } catch {
+  } catch (error) {
+    logOpsError("manager/emailing/actions.loadEmailingRecipientsByRoleAction", error, undefined, {
+      source: "server_action",
+    });
     return { users: [], truncated: false, limit: 0 };
   }
 }
@@ -145,7 +155,10 @@ export async function findEmailingRecipientByEmailAction(
       actor.userId,
       email
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/emailing/actions.findEmailingRecipientByEmailAction", error, undefined, {
+      source: "server_action",
+    });
     return null;
   }
 }
@@ -165,7 +178,10 @@ export async function listEmailingClassMemberUserIdsAction(
       actor.userId,
       classId
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/emailing/actions.listEmailingClassMemberUserIdsAction", error, undefined, {
+      source: "server_action",
+    });
     return [];
   }
 }

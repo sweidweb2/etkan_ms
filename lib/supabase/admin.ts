@@ -2,6 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 import { createClient } from "@supabase/supabase-js";
+import { supabaseLoggingFetch } from "@/lib/supabase/logging-fetch";
 import type { Database } from "@/types/supabase";
 
 /**
@@ -18,6 +19,8 @@ export function createSupabaseAdminClient() {
   }
   return createClient<Database>(url, serviceRoleKey, {
     auth: { persistSession: false },
+    // Failed REST/Storage/Auth calls are recorded in `error_logs`.
+    global: { fetch: supabaseLoggingFetch },
   });
 }
 

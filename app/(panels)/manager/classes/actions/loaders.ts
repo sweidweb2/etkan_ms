@@ -41,6 +41,7 @@ import type {
   ManagerStudentRow,
   ManagerStudentWithoutActiveClassRow,
 } from "@/types/manager-student";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function loadClassStudentsPageAction(
   classId: string,
@@ -74,7 +75,10 @@ export async function loadClassStudentsPageAction(
         semesterId: classRow.semester_id,
       })
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/classes/actions/loaders.loadClassStudentsPageAction", error, undefined, {
+      source: "server_action",
+    });
     return null;
   }
 }
@@ -90,7 +94,10 @@ export async function loadClassesPageAction(
   const adminClient = createSupabaseAdminClient();
   try {
     return await listClassesPageForManager(adminClient, actor.userId, query);
-  } catch {
+  } catch (error) {
+    logOpsError("manager/classes/actions/loaders.loadClassesPageAction", error, undefined, {
+      source: "server_action",
+    });
     return null;
   }
 }
@@ -112,7 +119,10 @@ export async function loadAvailableStudentsForClassAction(
       classId,
       query
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/classes/actions/loaders.loadAvailableStudentsForClassAction", error, undefined, {
+      source: "server_action",
+    });
     return null;
   }
 }
@@ -132,7 +142,10 @@ export async function loadSameSemesterClassesForCopyAction(
       actor.userId,
       targetClassId
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/classes/actions/loaders.loadSameSemesterClassesForCopyAction", error, undefined, {
+      source: "server_action",
+    });
     return [];
   }
 }
@@ -154,7 +167,10 @@ export async function loadActiveStudentDiffFromClassAction(
       targetClassId,
       sourceClassId
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/classes/actions/loaders.loadActiveStudentDiffFromClassAction", error, undefined, {
+      source: "server_action",
+    });
     return [];
   }
 }
@@ -174,7 +190,10 @@ export async function loadTransferClassOptionsAction(
       actor.userId,
       excludeClassId
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/classes/actions/loaders.loadTransferClassOptionsAction", error, undefined, {
+      source: "server_action",
+    });
     return [];
   }
 }
@@ -194,7 +213,10 @@ export async function loadClassTeacherOptionsAction(
       actor.userId,
       classId
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/classes/actions/loaders.loadClassTeacherOptionsAction", error, undefined, {
+      source: "server_action",
+    });
     return [];
   }
 }
@@ -225,7 +247,10 @@ export async function loadClassEditOptionsAction(): Promise<{
         name: semester.name,
       })),
     };
-  } catch {
+  } catch (error) {
+    logOpsError("manager/classes/actions/loaders.loadClassEditOptionsAction", error, undefined, {
+      source: "server_action",
+    });
     return { subjects: [], semesters: [] };
   }
 }
@@ -243,7 +268,10 @@ export async function loadClassCreateDialogDataAction(): Promise<{
   const adminClient = createSupabaseAdminClient();
   try {
     return await getClassCreateDialogDataForManager(adminClient, actor.userId);
-  } catch {
+  } catch (error) {
+    logOpsError("manager/classes/actions/loaders.loadClassCreateDialogDataAction", error, undefined, {
+      source: "server_action",
+    });
     return { subjects: [], semesters: [], teachers: [] };
   }
 }
@@ -263,7 +291,10 @@ export async function loadStudentsWithoutActiveClassAction(): Promise<
       actor.userId,
       PERMISSIONS.CLASSES_VIEW
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/classes/actions/loaders.loadStudentsWithoutActiveClassAction", error, undefined, {
+      source: "server_action",
+    });
     return [];
   }
 }

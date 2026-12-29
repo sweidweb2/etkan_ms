@@ -112,6 +112,11 @@ export const MANAGER_PAGES_HUB_GROUPS: PanelNavGroup[] = [
         href: ROUTES.MANAGER_LOGS,
         icon: "logs",
       },
+      {
+        title: "Error logs",
+        href: ROUTES.MANAGER_ERROR_LOGS,
+        icon: "bug",
+      },
     ],
   },
 ];

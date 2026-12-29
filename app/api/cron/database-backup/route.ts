@@ -22,7 +22,7 @@ export async function POST(request: Request) {
     const result = await runScheduledDatabaseSqlBackup(adminClient);
     return NextResponse.json({ ok: true, result });
   } catch (error) {
-    logOpsError("cron/database-backup", error);
+    logOpsError("cron/database-backup", error, undefined, { source: "cron" });
     return NextResponse.json(
       { message: "Database backup failed." },
       { status: 500 }

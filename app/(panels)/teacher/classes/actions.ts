@@ -45,6 +45,7 @@ import type {
   TeachingClassSessionInlineDetail,
 } from "@/types/class-teaching";
 import type { SetTeamLeaderActionState } from "@/types/manager-class-detail";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function setTeacherStudentTeamLeaderAction(
   prevState: SetTeamLeaderActionState,
@@ -134,7 +135,10 @@ export async function loadTeacherSearchClassesAction(): Promise<
       name: row.name,
       subject_name: row.subject_name,
     }));
-  } catch {
+  } catch (error) {
+    logOpsError("teacher/classes/actions.loadTeacherSearchClassesAction", error, undefined, {
+      source: "server_action",
+    });
     return [];
   }
 }
@@ -158,7 +162,10 @@ export async function loadTeacherClassSessionDetailAction(
       classId,
       sessionId
     );
-  } catch {
+  } catch (error) {
+    logOpsError("teacher/classes/actions.loadTeacherClassSessionDetailAction", error, undefined, {
+      source: "server_action",
+    });
     return null;
   }
 }

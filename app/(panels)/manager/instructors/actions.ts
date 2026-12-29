@@ -28,6 +28,7 @@ import type {
   ManagerSubjectCapabilityPair,
   SetSubjectCapabilityResult,
 } from "@/types/manager-capability-subject";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function loadInstructorCandidatesAction(): Promise<
   ManagerInstructorCandidateRow[]
@@ -40,7 +41,10 @@ export async function loadInstructorCandidatesAction(): Promise<
   const adminClient = createSupabaseAdminClient();
   try {
     return await listInstructorCandidatesForManager(adminClient, actor.userId);
-  } catch {
+  } catch (error) {
+    logOpsError("manager/instructors/actions.loadInstructorCandidatesAction", error, undefined, {
+      source: "server_action",
+    });
     return [];
   }
 }
@@ -60,7 +64,10 @@ export async function loadSubjectCapabilitiesAction(
       actor.userId,
       scope
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/instructors/actions.loadSubjectCapabilitiesAction", error, undefined, {
+      source: "server_action",
+    });
     return [];
   }
 }
