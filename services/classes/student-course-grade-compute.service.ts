@@ -41,6 +41,7 @@ import {
 import { assertAssignedTeacherForClassMutation } from "@/services/classes/teacher-class-scope.service";
 import type { ManagerClassStudentGradeRow } from "@/types/manager-class-student-grade";
 import type { ManagerClassStudentRow } from "@/types/manager-class-student";
+import { logOpsError } from "@/lib/ops/logger";
 
 function evaluateStudentCourseGradeFromContext(
   student: ManagerClassStudentRow,
@@ -252,6 +253,9 @@ async function computeAndSaveStudentCourseGrade(
       loadClassGradeContext(adminClient, classId),
     ]);
   } catch (loadError) {
+    logOpsError("classes/student-course-grade-compute.service.computeAndSaveStudentCourseGrade", loadError, undefined, {
+      source: "server",
+    });
     return {
       success: false,
       error:
@@ -422,6 +426,9 @@ export async function computeAllStudentCourseGradesForManager(
       students = loaded[0];
       context = loaded[1];
     } catch (loadError) {
+      logOpsError("classes/student-course-grade-compute.service.computeAllStudentCourseGradesForManager", loadError, undefined, {
+        source: "server",
+      });
       return {
         success: false as const,
         error:

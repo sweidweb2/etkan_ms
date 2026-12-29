@@ -18,6 +18,7 @@ import type {
   DeleteAuditLogsActionState,
 } from "@/types/manager-audit-log";
 import type { ManagerAuditLogRow } from "@/types/manager-audit-log";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function fetchAuditLogDetailsAction(
   id: string
@@ -40,7 +41,10 @@ export async function loadAuditLogsPageAction(input: {
     return await listAuditLogsForManager(adminClient, user.id, {
       cursor: input.cursor ?? null,
     });
-  } catch {
+  } catch (error) {
+    logOpsError("manager/logs/actions.loadAuditLogsPageAction", error, undefined, {
+      source: "server_action",
+    });
     return { logs: [], nextCursor: null };
   }
 }

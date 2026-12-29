@@ -23,6 +23,7 @@ import type {
   ManagerUsersListQuery,
   UpdateManagerUserActionState,
 } from "@/types/manager-user";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function loadUsersPageAction(
   query: ManagerUsersListQuery
@@ -35,7 +36,10 @@ export async function loadUsersPageAction(
   const adminClient = createSupabaseAdminClient();
   try {
     return await listUsersPageForManager(adminClient, actor.userId, query);
-  } catch {
+  } catch (error) {
+    logOpsError("manager/users/actions.loadUsersPageAction", error, undefined, {
+      source: "server_action",
+    });
     return null;
   }
 }

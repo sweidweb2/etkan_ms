@@ -17,6 +17,7 @@ import type {
   ManagerGalleryListQuery,
   UpdateGalleryImageActionState,
 } from "@/types/manager-gallery-image";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function loadGalleryImagesPageAction(
   query: ManagerGalleryListQuery
@@ -32,6 +33,9 @@ export async function loadGalleryImagesPageAction(
     );
     return { success: true as const, data };
   } catch (error) {
+    logOpsError("manager/gallery/actions.loadGalleryImagesPageAction", error, undefined, {
+      source: "server_action",
+    });
     return {
       success: false as const,
       error:

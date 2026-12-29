@@ -546,7 +546,10 @@ export async function createStaffUser(
         password,
         role,
       });
-    } catch {
+    } catch (error) {
+      logOpsError("auth/user.service.createStaffUser", error, undefined, {
+        source: "server",
+      });
       // Email failures must not roll back a successfully created account.
     }
 
@@ -570,6 +573,9 @@ export async function createStaffUser(
       message: "Staff account created.",
     };
   } catch (err) {
+    logOpsError("auth/user.service.createStaffUser", err, undefined, {
+      source: "server",
+    });
     const message = err instanceof Error ? err.message : "Registration failed.";
     const { error: deleteError } = await authRepository.deleteAuthUser(
       adminClient,
@@ -862,6 +868,9 @@ export async function updateManagerUser(
       // JWT may still carry previousRole until refresh — force panel gates now.
       markClaimsRoleOverride(userId, role);
     } catch (err) {
+      logOpsError("auth/user.service.updateManagerUser", err, undefined, {
+        source: "server",
+      });
       await revertAfterAuthChange();
       return {
         success: false,
@@ -879,7 +888,10 @@ export async function updateManagerUser(
     try {
       await syncAuthUserRole(adminClient, userId, previousRole);
       markClaimsRoleOverride(userId, previousRole);
-    } catch {
+    } catch (error) {
+      logOpsError("auth/user.service.updateManagerUser", error, undefined, {
+        source: "server",
+      });
       // Profile/email already reverted; JWT may still need a refresh.
     }
   };

@@ -3,7 +3,7 @@ import "server-only";
 import { after } from "next/server";
 import { getSessionAuditActor } from "@/lib/auth/session";
 import type { PermissionKey } from "@/lib/constants/permissions";
-import { logOpsError } from "@/lib/ops/logger";
+import { logOpsError, logOpsWarn } from "@/lib/ops/logger";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { ParseFormResult } from "@/lib/validators/safe-parse-form-data";
 import type { FieldErrors } from "@/types/auth";
@@ -75,6 +75,50 @@ async function assertManagerActionPermission(
   await assertPermissions(adminClient, userId, permission);
 }
 
+/** Stable label for ops logs: which gate the action ran under. */
+function describeManagerActionPermission(
+  permission: ManagerActionPermission
+): string {
+  if (typeof permission === "string") {
+    return permission;
+  }
+  if ("anyOf" in permission) {
+    return `anyOf(${permission.anyOf.join(",")})`;
+  }
+  return permission.join("+");
+}
+
+/** Records a handled service failure (`{ success: false }`) as a warning. */
+function logManagerActionFailure(
+  scope: string,
+  permission: ManagerActionPermission,
+  userId: string | null,
+  failure: { error: string; fieldErrors?: FieldErrors }
+): void {
+  logOpsWarn(
+    `${scope}[${describeManagerActionPermission(permission)}]`,
+    failure.error || "Action failed",
+    failure.fieldErrors
+      ? { field_errors: Object.keys(failure.fieldErrors) }
+      : undefined,
+    { source: "server_action", userId }
+  );
+}
+
+function logManagerActionError(
+  scope: string,
+  permission: ManagerActionPermission,
+  userId: string | null,
+  error: unknown
+): void {
+  logOpsError(
+    `${scope}[${describeManagerActionPermission(permission)}]`,
+    error,
+    undefined,
+    { source: "server_action", userId }
+  );
+}
+
 function actionFailureFromError(error: unknown): ActionFailure {
   if (error instanceof Error && error.message === UNAUTHORIZED_MESSAGE) {
     return { success: false, error: UNAUTHORIZED_MESSAGE };
@@ -111,8 +155,10 @@ export async function runManagerAction<
     data: TData
   ) => TState;
 }): Promise<TState | ActionFailure> {
+  let actorUserId: string | null = null;
   try {
     const actor = await getSessionAuditActor();
+    actorUserId = actor.userId;
     const parsed = options.parse(options.formData);
     if (!parsed.success) {
       return {
@@ -140,6 +186,12 @@ export async function runManagerAction<
         error: string;
         fieldErrors?: FieldErrors;
       };
+      logManagerActionFailure(
+        "runManagerAction",
+        options.permission,
+        actor.userId,
+        failure
+      );
       return {
         success: false,
         error: failure.error,
@@ -159,7 +211,12 @@ export async function runManagerAction<
     }
     return options.mapSuccess(success, data);
   } catch (error) {
-    logOpsError("runManagerAction", error);
+    logManagerActionError(
+      "runManagerAction",
+      options.permission,
+      actorUserId,
+      error
+    );
     return actionFailureFromError(error);
   }
 }
@@ -186,8 +243,10 @@ export async function runManagerMutation<
     data: TData
   ) => TState;
 }): Promise<TState | ActionFailure> {
+  let actorUserId: string | null = null;
   try {
     const actor = await getSessionAuditActor();
+    actorUserId = actor.userId;
     const adminClient = createSupabaseAdminClient();
     await assertManagerActionPermission(
       adminClient,
@@ -206,6 +265,12 @@ export async function runManagerMutation<
         error: string;
         fieldErrors?: FieldErrors;
       };
+      logManagerActionFailure(
+        "runManagerMutation",
+        options.permission,
+        actor.userId,
+        failure
+      );
       return {
         success: false,
         error: failure.error,
@@ -223,7 +288,12 @@ export async function runManagerMutation<
     }
     return options.mapSuccess(success, data);
   } catch (error) {
-    logOpsError("runManagerMutation", error);
+    logManagerActionError(
+      "runManagerMutation",
+      options.permission,
+      actorUserId,
+      error
+    );
     return actionFailureFromError(error);
   }
 }

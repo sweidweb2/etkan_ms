@@ -9,6 +9,7 @@ import { isUuid } from "@/lib/shared/is-uuid";
 import { listComputedStudentGradeSheetBundlesForManager } from "@/services/classes/student-course-grade-queries.service";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/supabase";
+import { logOpsError } from "@/lib/ops/logger";
 
 type Supabase = SupabaseClient<Database>;
 
@@ -68,6 +69,9 @@ export async function buildGradeCertificatesZipForActor(
       count,
     };
   } catch (error) {
+    logOpsError("classes/grade-certificates-export.service.buildGradeCertificatesZipForActor", error, undefined, {
+      source: "server",
+    });
     const message =
       error instanceof Error ? error.message : "Unable to export grade certificates.";
     const status =

@@ -35,6 +35,7 @@ export type {
   Supabase,
 } from "@/services/shared/mutation";
 import type { Supabase } from "@/services/shared/mutation";
+import { logOpsError } from "@/lib/ops/logger";
 
 export const PAYMENT_SYNC_FAILURE_WARNING =
   "Payment sync failed. Check Accounting → Missing assignments.";
@@ -88,6 +89,9 @@ export async function withPaymentSync<T>(
       : await run();
     return { result };
   } catch (error) {
+    logOpsError("classes/class-shared.withPaymentSync", error, undefined, {
+      source: "server",
+    });
     await recordPaymentSyncFailure(adminClient, actor, {
       ...input,
       error,

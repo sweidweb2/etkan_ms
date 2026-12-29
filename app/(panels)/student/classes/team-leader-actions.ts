@@ -48,6 +48,7 @@ import type {
   UploadTaskAttachmentActionState,
 } from "@/types/task-attachment";
 import type { LoadTeamLeaderSessionAttendanceResult } from "@/types/student-team-leader";
+import { logOpsError } from "@/lib/ops/logger";
 
 function revalidateClassTaskSurfaces(classId: string, taskId?: string) {
   revalidatePath(getStudentClassDetailRoute(classId));
@@ -77,7 +78,10 @@ export async function loadTeamLeaderSessionAttendanceAction(
     return result.success
       ? { success: true, data: result.data }
       : { success: false, error: result.error };
-  } catch {
+  } catch (caughtError) {
+    logOpsError("student/classes/team-leader-actions.loadTeamLeaderSessionAttendanceAction", caughtError, undefined, {
+      source: "server_action",
+    });
     return { success: false, error: "Unable to load attendance." };
   }
 }

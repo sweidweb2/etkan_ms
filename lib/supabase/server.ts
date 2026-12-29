@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { supabaseLoggingFetch } from "@/lib/supabase/logging-fetch";
 import type { Database } from "@/types/supabase";
 
 /**
@@ -14,6 +15,7 @@ export async function createSupabaseServerComponentClient() {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      global: { fetch: supabaseLoggingFetch },
       cookies: {
         getAll() {
           return cookieStore.getAll();
@@ -39,6 +41,7 @@ export async function createSupabaseServerActionClient() {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      global: { fetch: supabaseLoggingFetch },
       cookies: {
         getAll() {
           return cookieStore.getAll();

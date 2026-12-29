@@ -12,6 +12,7 @@ import { dropAllSemestersForManager } from "@/services/classes/drop-semester.ser
 import { getDropStudentConsoleSnapshotForManager } from "@/services/students/drop-student-console.service";
 import type { DropAllSemestersActionState } from "@/types/manager-drop-student-console";
 import type { DropStudentConsoleSnapshot } from "@/types/manager-drop-student-console";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function loadDropStudentConsoleSnapshotAction(
   userId: string
@@ -36,6 +37,9 @@ export async function loadDropStudentConsoleSnapshotAction(
     }
     return { success: true, snapshot };
   } catch (error) {
+    logOpsError("manager/students/actions/drop-student-console.loadDropStudentConsoleSnapshotAction", error, undefined, {
+      source: "server_action",
+    });
     return {
       success: false,
       error:

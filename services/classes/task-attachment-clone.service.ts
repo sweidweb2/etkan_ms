@@ -335,6 +335,9 @@ async function processOneCloneJob(
 
     await cloneJobRepository.completeCloneJob(adminClient, job.id);
   } catch (error) {
+    logOpsError("classes/task-attachment-clone.service.processOneCloneJob", error, undefined, {
+      source: "server",
+    });
     const message =
       error instanceof Error ? error.message : "Attachment clone failed.";
     await cloneJobRepository.failCloneJob(adminClient, job.id, message);

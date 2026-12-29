@@ -537,6 +537,68 @@ export type Database = {
           },
         ]
       }
+      error_logs: {
+        Row: {
+          created_at: string
+          digest: string | null
+          error_code: string | null
+          error_name: string | null
+          id: string
+          level: string
+          message: string
+          metadata: Json | null
+          method: string | null
+          route: string | null
+          scope: string
+          source: string
+          stack: string | null
+          status_code: number | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          digest?: string | null
+          error_code?: string | null
+          error_name?: string | null
+          id?: string
+          level?: string
+          message: string
+          metadata?: Json | null
+          method?: string | null
+          route?: string | null
+          scope: string
+          source?: string
+          stack?: string | null
+          status_code?: number | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          digest?: string | null
+          error_code?: string | null
+          error_name?: string | null
+          id?: string
+          level?: string
+          message?: string
+          metadata?: Json | null
+          method?: string | null
+          route?: string | null
+          scope?: string
+          source?: string
+          stack?: string | null
+          status_code?: number | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "error_logs_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       exercises: {
         Row: {
           body: Json

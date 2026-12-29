@@ -37,6 +37,7 @@ vi.mock("next/server", () => ({
 
 vi.mock("@/lib/ops/logger", () => ({
   logOpsError: vi.fn(),
+  logOpsWarn: vi.fn(),
 }));
 
 describe("runManagerAction", () => {

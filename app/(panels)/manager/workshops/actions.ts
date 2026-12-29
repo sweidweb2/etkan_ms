@@ -88,6 +88,7 @@ import type {
   UpdateWorkshopSessionActionState,
   UploadWorkshopDocumentActionState,
 } from "@/types/manager-workshop";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function loadWorkshopsPageAction(
   query: ManagerWorkshopsListQuery
@@ -105,7 +106,10 @@ export async function loadWorkshopsPageAction(
       actor.role,
       query
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/workshops/actions.loadWorkshopsPageAction", error, undefined, {
+      source: "server_action",
+    });
     return null;
   }
 }
@@ -126,7 +130,10 @@ export async function loadWorkshopRowAction(
       workshopId,
       actor.role
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/workshops/actions.loadWorkshopRowAction", error, undefined, {
+      source: "server_action",
+    });
     return null;
   }
 }
@@ -150,7 +157,10 @@ export async function loadWorkshopPaymentsAction(
       workshopId,
       actor.role
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/workshops/actions.loadWorkshopPaymentsAction", error, undefined, {
+      source: "server_action",
+    });
     return null;
   }
 }
@@ -171,7 +181,10 @@ export async function loadWorkshopInstructorCandidatesAction(
       workshopId,
       actor.role
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/workshops/actions.loadWorkshopInstructorCandidatesAction", error, undefined, {
+      source: "server_action",
+    });
     return [];
   }
 }
@@ -192,7 +205,10 @@ export async function loadWorkshopScheduleSlotsAction(
       workshopId,
       actor.role
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/workshops/actions.loadWorkshopScheduleSlotsAction", error, undefined, {
+      source: "server_action",
+    });
     return [];
   }
 }

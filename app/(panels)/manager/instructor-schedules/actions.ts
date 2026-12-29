@@ -22,6 +22,7 @@ import type {
   ManagerInstructorScheduleSession,
   UpdateInstructorScheduleSlotActionState,
 } from "@/types/manager-instructor-schedule";
+import { logOpsError } from "@/lib/ops/logger";
 
 export async function loadInstructorScheduleSlotsPageAction(input: {
   page: number;
@@ -52,7 +53,10 @@ export async function loadInstructorScheduleSlotsPageAction(input: {
       actor.userId,
       input
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/instructor-schedules/actions.loadInstructorScheduleSlotsPageAction", error, undefined, {
+      source: "server_action",
+    });
     return {
       sessions: [],
       totalCount: 0,
@@ -77,7 +81,10 @@ export async function loadInstructorScheduleSlotsForCalendarAction(
       actor.userId,
       scope
     );
-  } catch {
+  } catch (error) {
+    logOpsError("manager/instructor-schedules/actions.loadInstructorScheduleSlotsForCalendarAction", error, undefined, {
+      source: "server_action",
+    });
     return [];
   }
 }

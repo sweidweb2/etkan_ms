@@ -22,6 +22,7 @@ import { assertAssignedTeacherForClassMutation } from "@/services/classes/teache
 import type { AuditActor } from "@/services/ops/audit-log.service";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/supabase";
+import { logOpsError } from "@/lib/ops/logger";
 
 type Supabase = SupabaseClient<Database>;
 
@@ -77,7 +78,10 @@ async function downloadUploadsIntoZip(
         }
 
         zip.file(job.zipPath, await downloaded.data.arrayBuffer());
-      } catch {
+      } catch (error) {
+        logOpsError("classes/student-task-uploads-export.service.downloadUploadsIntoZip", error, undefined, {
+          source: "server",
+        });
         failedCount += 1;
       }
     }

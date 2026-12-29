@@ -22,6 +22,7 @@ import type {
 import type { RoleValue } from "@/lib/constants/roles";
 import type { Database, Json } from "@/types/supabase";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { logOpsError } from "@/lib/ops/logger";
 
 type Supabase = SupabaseClient<Database>;
 
@@ -345,6 +346,9 @@ async function persistManagerAuditLog(
     }
     return row;
   } catch (error) {
+    logOpsError("ops/audit-log.service.persistManagerAuditLog", error, undefined, {
+      source: "server",
+    });
     console.error("[audit] manager audit log insert threw", error);
     return null;
   }

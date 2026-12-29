@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getSessionAuditActor } from "@/lib/auth/session";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { buildClassTaskStudentUploadsZipForActor } from "@/services/classes/student-task-uploads-export.service";
+import { logOpsError } from "@/lib/ops/logger";
 
 type RouteContext = {
   params: Promise<{ taskId: string }>;
@@ -42,6 +43,9 @@ export async function GET(_request: Request, context: RouteContext) {
       },
     });
   } catch (error) {
+    logOpsError("api/classes/tasks/[taskId]/uploads/zip.GET", error, undefined, {
+      source: "server",
+    });
     const message =
       error instanceof Error
         ? error.message

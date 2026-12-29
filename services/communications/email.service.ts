@@ -45,6 +45,7 @@ import type {
 } from "@/types/manager-emailing";
 import type { Database } from "@/types/supabase";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { logOpsError } from "@/lib/ops/logger";
 
 export type { EmailingClassOption };
 
@@ -205,6 +206,9 @@ export async function sendEmail(
       messageIds: response.message_ids ?? [],
     };
   } catch (error) {
+    logOpsError("communications/email.service.sendEmail", error, undefined, {
+      source: "server",
+    });
     const message =
       error instanceof Error ? error.message : "Failed to send email.";
     return { success: false, error: message };
@@ -437,6 +441,9 @@ export async function sendEmailsForManager(
     try {
       await persistEmailUserDeliveries(adminClient, pendingDeliveries);
     } catch (persistError) {
+      logOpsError("communications/email.service.sendEmailsForManager", persistError, undefined, {
+        source: "server",
+      });
       return {
         success: false,
         error:
@@ -493,7 +500,10 @@ export async function sendEmailsForManager(
     let ledgerIncomplete = false;
     try {
       await persistEmailUserDeliveries(adminClient, deliveries);
-    } catch {
+    } catch (caughtError) {
+      logOpsError("communications/email.service.sendEmailsForManager", caughtError, undefined, {
+        source: "server",
+      });
       ledgerIncomplete = true;
       if (sentCount === 0) {
         return {
@@ -557,6 +567,9 @@ export async function sendEmailsForManager(
       referenceCode: emailSent.reference_code,
     };
   } catch (error) {
+    logOpsError("communications/email.service.sendEmailsForManager", error, undefined, {
+      source: "server",
+    });
     const message =
       error instanceof Error ? error.message : "Unable to send email.";
     return { success: false, error: message };
@@ -917,6 +930,9 @@ export async function resendSentEmailForManager(
       try {
         await persistEmailUserDeliveries(adminClient, pendingDeliveries);
       } catch (persistError) {
+        logOpsError("communications/email.service.resendSentEmailForManager", persistError, undefined, {
+          source: "server",
+        });
         return {
           success: false,
           error:
@@ -982,7 +998,10 @@ export async function resendSentEmailForManager(
     if (deliveries.length > 0) {
       try {
         await persistEmailUserDeliveries(adminClient, deliveries);
-      } catch {
+      } catch (caughtError) {
+        logOpsError("communications/email.service.resendSentEmailForManager", caughtError, undefined, {
+          source: "server",
+        });
         ledgerIncomplete = true;
         if (sentCount === 0) {
           return {
@@ -1047,6 +1066,9 @@ export async function resendSentEmailForManager(
       referenceCode: emailSent.reference_code,
     };
   } catch (error) {
+    logOpsError("communications/email.service.resendSentEmailForManager", error, undefined, {
+      source: "server",
+    });
     const message =
       error instanceof Error ? error.message : "Unable to resend email.";
     return { success: false, error: message };

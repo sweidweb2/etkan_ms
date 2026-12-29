@@ -3,6 +3,7 @@
 import {
   Bell,
   BookOpen,
+  Bug,
   Calculator,
   CalendarDays,
   ChartColumn,
@@ -52,6 +53,7 @@ export const PANEL_ICONS: Record<PanelNavIconKey, LucideIcon> = {
   analytics: ChartColumn,
   backup: DatabaseBackup,
   logs: ScrollText,
+  bug: Bug,
   sparkles: Sparkles,
   "clipboard-list": ClipboardList,
   clock: Clock,

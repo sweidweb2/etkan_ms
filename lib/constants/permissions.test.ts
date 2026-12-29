@@ -57,8 +57,8 @@ describe("permissions", () => {
     expect(isPermissionKey("subjects")).toBe(false);
   });
 
-  it("keeps the catalog size at 184 keys", () => {
-    expect(PERMISSION_KEYS).toHaveLength(184);
+  it("keeps the catalog size at 186 keys", () => {
+    expect(PERMISSION_KEYS).toHaveLength(186);
     expect(isPermissionKey(PERMISSIONS.SEMESTERS_TEAMS_CREATE)).toBe(true);
     expect(isPermissionKey(PERMISSIONS.SEMESTERS_TEAMS_UPDATE)).toBe(true);
     expect(isPermissionKey(PERMISSIONS.CLASSES_SET_TEAM_LEADER)).toBe(true);
